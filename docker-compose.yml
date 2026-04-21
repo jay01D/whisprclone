@@ -1,0 +1,21 @@
+# docker-compose lets you define and run multi-container apps with one command.
+# Here we only need ONE container: a MongoDB database.
+#
+# Run it with:    docker compose up -d
+# Stop it with:   docker compose down
+# See logs:       docker compose logs -f mongo
+#
+# Data is saved in a "named volume" so it survives container restarts.
+
+services:
+  mongo:
+    image: mongo:7 # use the official mongo image, version 7
+    container_name: whispr-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017" # exposes mongo on your host machine at localhost:27017
+    volumes:
+      - whispr_mongo_data:/data/db # persists data between container restarts
+
+volumes:
+  whispr_mongo_data:
